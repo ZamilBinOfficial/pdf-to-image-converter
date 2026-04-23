@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Image Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-pdf"></i> PDF to Image Converter</h1>
+            <p class="subtitle">Convert PDF files to high-quality images (JPG, PNG, WebP)</p>
+        </header>
+
+        <main>
+            <div class="upload-area" id="dropArea">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h2>Drag & Drop PDF Files Here</h2>
+                <p class="upload-text">or click to browse</p>
+                <input type="file" id="fileInput" accept=".pdf" multiple>
+                <p class="file-types">Supported: PDF files only</p>
+                <p class="file-size">Max file size: 50MB</p>
+            </div>
+
+            <div class="options">
+                <div class="option-group">
+                    <h3><i class="fas fa-cog"></i> Conversion Settings</h3>
+                    
+                    <div class="option">
+                        <label for="format">Output Format:</label>
+                        <select id="format">
+                            <option value="jpg">JPG (Recommended)</option>
+                            <option value="png">PNG (Lossless)</option>
+                            <option value="webp">WebP (Modern)</option>
+                        </select>
+                    </div>
+
+                    <div class="option">
+                        <label for="quality">Image Quality:</label>
+                        <div class="slider-container">
+                            <input type="range" id="quality" min="1" max="100" value="90">
+                            <span id="qualityValue">90%</span>
+                        </div>
+                    </div>
+
+                    <div class="option">
+                        <label for="dpi">Resolution (DPI):</label>
+                        <select id="dpi">
+                            <option value="72">72 DPI (Screen)</option>
+                            <option value="150" selected>150 DPI (Good)</option>
+                            <option value="300">300 DPI (Print)</option>
+                            <option value="600">600 DPI (High Quality)</option>
+                        </select>
+                    </div>
+
+                    <div class="option">
+                        <label for="pages">Pages to Convert:</label>
+                        <div class="pages-input">
+                            <input type="text" id="pages" placeholder="e.g., 1-5, 7, 9-12">
+                            <small>Leave empty for all pages</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h3><i class="fas fa-image"></i> Output Options</h3>
+                    
+                    <div class="option">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="separateFiles" checked>
+                            <span>Save each page as separate file</span>
+                        </label>
+                    </div>
+
+                    <div class="option">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="compressImages">
+                            <span>Compress output images</span>
+                        </label>
+                    </div>
+
+                    <div class="option">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="keepAspectRatio" checked>
+                            <span>Maintain aspect ratio</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="file-list" id="fileList">
+                <h3><i class="fas fa-file-alt"></i> Selected Files</h3>
+                <div class="file-list-empty" id="emptyFileList">
+                    <p>No files selected yet</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="convertBtn" class="btn btn-primary" disabled>
+                    <i class="fas fa-sync-alt"></i> Convert to Images
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+                <button id="downloadAllBtn" class="btn btn-success" disabled>
+                    <i class="fas fa-download"></i> Download All
+                </button>
+            </div>
+
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <h3><i class="fas fa-spinner fa-spin"></i> Converting...</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressText">Processing...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+
+            <div class="results" id="resultsContainer" style="display: none;">
+                <h3><i class="fas fa-check-circle"></i> Conversion Results</h3>
+                <div class="results-grid" id="resultsGrid"></div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="features">
+                <h4><i class="fas fa-star"></i> Features</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Batch conversion of multiple PDFs</li>
+                    <li><i class="fas fa-check"></i> Multiple output formats (JPG, PNG, WebP)</li>
+                    <li><i class="fas fa-check"></i> Adjustable quality and resolution</li>
+                    <li><i class="fas fa-check"></i> Select specific pages to convert</li>
+                    <li><i class="fas fa-check"></i> No file upload limits (client-side)</li>
+                    <li><i class="fas fa-check"></i> Preserves aspect ratio</li>
+                </ul>
+            </div>
+            <div class="info">
+                <p><i class="fas fa-info-circle"></i> All processing happens in your browser. No files are uploaded to any server.</p>
+                <p><i class="fas fa-shield-alt"></i> Your documents stay private and secure.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
